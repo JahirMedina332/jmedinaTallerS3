@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jmedinaTaller3.View.vFormulario"
+             Title="Registro de datos"
+             BackgroundColor="#142157">
+    
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="Small" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#F0F0F0" />
+            <Setter Property="Padding" Value="10, 0" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="HorizontalOptions" Value="End" />
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="Margin" Value="0, 5, 10, 5" />
+            <Setter Property="PlaceholderColor" Value="#0cbccc" />
+            <Setter Property="TextColor" Value="#F0F0F0" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+        </Style>
+
+        <Style TargetType="Picker">
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="Margin" Value="10, 5" />
+            <Setter Property="TextColor" Value="#F0F0F0" />
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="TextColor" Value="#F0F0F0" />
+            <Setter Property="Margin" Value="0, 5" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#2898ee" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Margin" Value="10, 30" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Padding" Value="15"/>
+        </Style>
+
+        <Style x:Key="TituloStyle" TargetType="Label">
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="TextColor" Value="#F0F0F0" />
+            <Setter Property="Padding" Value="30" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="30">
+            <Frame BackgroundColor="#15297c" HasShadow="True" CornerRadius="15" Padding="20">
+                <Grid ColumnDefinitions="Auto, *, Auto" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="5">
+
+                    <Border Grid.Row="0" Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0" 
+                            StrokeThickness="2" Stroke="#107acc" BackgroundColor="White">
+                        <Image Source="logou.png" VerticalOptions="Center" HeightRequest="90" WidthRequest="90"/>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="50"/>
+                        </Border.StrokeShape>
+                    </Border>
+
+                    <Label Text="Recopilación de datos" Grid.Column="1" Grid.Row="0" Style="{StaticResource TituloStyle}"/>
+
+                    <Label Text="Identificación:" Grid.Row="1" Grid.Column="0" />
+                    <Picker x:Name="IdentificacionPK" Grid.Row="1" Grid.Column="1" HorizontalOptions="Fill" WidthRequest="100">
+                        <Picker.Items >
+                            <x:String>Cédula</x:String>
+                            <x:String>Ruc</x:String>
+                            <x:String>Pasaporte</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Entry x:Name="entryIdentificaion" Grid.Column="2" Grid.Row="1" Placeholder="Número" HorizontalOptions="Fill" WidthRequest="140" Keyboard="Numeric" />
+
+                    <Label Text="Nombres:" Grid.Row="2" Grid.Column="0" />
+                    <Entry x:Name="entryNombre" Placeholder="Colocar nombres" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" />
+
+                    <Label Text="Apellidos:" Grid.Row="3" Grid.Column="0" />
+                    <Entry x:Name="entryApellidos" Placeholder="Colocar apellidos" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" />
+
+                    <Label Text="Fecha:" Grid.Row="4" Grid.Column="0" />
+                    <DatePicker x:Name="fechaPK" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" />
+
+                    <Label Text="Correo:" Grid.Row="5" Grid.Column="0" />
+                    <Entry x:Name="entryCorreo" Placeholder="Correo electrónico" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Keyboard="Email" />
+
+                    <Label Text="Salario:" Grid.Row="6" Grid.Column="0" />
+                    <Entry x:Name="entrySalario" Placeholder="Colocar Salario" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Keyboard="Numeric" />
+
+                    <Button x:Name="btnGuardar" Text="Guardar" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" HorizontalOptions="Start" WidthRequest="120" Clicked="BtnGuardar_Clicked"/>
+                    <Button x:Name="btnLimpiar" Text="Limpiar"  Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" HorizontalOptions="End" WidthRequest="120" Clicked="BtnLimpiar_Clicked"/>
+                </Grid>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

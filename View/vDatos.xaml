@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jmedinaTaller3.View.vDatos"
+             Title="Reportes empleado"
+              BackgroundColor="#142157">
+
+    <ContentPage.Resources>
+        <Style x:Key="HeaderLabelStyle" TargetType="Label">
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="Medium" />
+            <Setter Property="TextColor" Value="#2898ee" />
+        </Style>
+
+        <Style x:Key="ContentLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="Medium" />
+            <Setter Property="TextColor" Value="#F0F0F0" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25">
+
+            <Label Text="Detalles del Empleado" 
+               Style="{StaticResource HeaderLabelStyle}" 
+               FontSize="Large" 
+               HorizontalOptions="Center" 
+               Margin="0,0,0,10" />
+
+            <Frame BackgroundColor="#15297c" 
+               CornerRadius="10" 
+               Padding="25"
+               HasShadow="True"
+               Margin="0,10">
+
+                <Grid ColumnDefinitions="Auto, *" 
+                  RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto"
+                  RowSpacing="15"
+                  ColumnSpacing="20">
+
+                    <Label Text="Tipo Identificación:" 
+                       Grid.Row="0" Grid.Column="0" 
+                       Style="{StaticResource HeaderLabelStyle}" 
+                       VerticalOptions="Center"/>
+                    <Label x:Name="lblTipoIdentificacion" 
+                       Grid.Row="0" Grid.Column="1" 
+                       Style="{StaticResource ContentLabelStyle}" 
+                       VerticalOptions="Center"/>
+
+                    <Label Text="Nº Identificación:" 
+                       Grid.Row="1" Grid.Column="0" 
+                       Style="{StaticResource HeaderLabelStyle}" 
+                       VerticalOptions="Center"/>
+                    <Label x:Name="lblNumeroIdentificacion" 
+                       Grid.Row="1" Grid.Column="1" 
+                       Style="{StaticResource ContentLabelStyle}" 
+                       VerticalOptions="Center"/>
+
+                    <Label Text="Nombre Completo:" 
+                       Grid.Row="2" Grid.Column="0" 
+                       Style="{StaticResource HeaderLabelStyle}" 
+                       VerticalOptions="Center"/>
+                    <Label x:Name="lblNombreCompleto" 
+                       Grid.Row="2" Grid.Column="1" 
+                       Style="{StaticResource ContentLabelStyle}" 
+                       VerticalOptions="Center"/>
+
+                    <Label Text="F. Nacimiento:" 
+                       Grid.Row="3" Grid.Column="0" 
+                       Style="{StaticResource HeaderLabelStyle}" 
+                       VerticalOptions="Center"/>
+                    <Label x:Name="lblFechaNacimiento" 
+                       Grid.Row="3" Grid.Column="1" 
+                       Style="{StaticResource ContentLabelStyle}" 
+                       VerticalOptions="Center"/>
+
+                    <Label Text="Correo Electrónico:" 
+                       Grid.Row="4" Grid.Column="0" 
+                       Style="{StaticResource HeaderLabelStyle}" 
+                       VerticalOptions="Center"/>
+                    <Label x:Name="lblCorreo" 
+                       Grid.Row="4" Grid.Column="1" 
+                       Style="{StaticResource ContentLabelStyle}" 
+                       VerticalOptions="Center"/>
+
+                    <Label Text="Salario:" 
+                       Grid.Row="5" Grid.Column="0" 
+                       Style="{StaticResource HeaderLabelStyle}" 
+                       VerticalOptions="Center"/>
+                    <Label x:Name="lblSalario" 
+                       Grid.Row="5" Grid.Column="1" 
+                       Style="{StaticResource ContentLabelStyle}" 
+                       VerticalOptions="Center"/>
+
+                    <Label Text="Aporte IESS (9.45%):" 
+                       Grid.Row="6" Grid.Column="0" 
+                       Style="{StaticResource HeaderLabelStyle}" 
+                       VerticalOptions="Center"/>
+                    <Label x:Name="lblAporteIESS" 
+                       Grid.Row="6" Grid.Column="1" 
+                       Style="{StaticResource ContentLabelStyle}" 
+                       VerticalOptions="Center"/>
+
+                    <Button x:Name="btnExportar" 
+                            Grid.Row="8" Grid.ColumnSpan="2"
+                    Text="Exportar Reporte" 
+                    BackgroundColor="#0cbccc"  TextColor="#15297c"
+                    CornerRadius="10" 
+                    Margin="0, 30, 0, 0"
+                    Clicked="BtnExportar_Clicked" />
+
+                </Grid>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
